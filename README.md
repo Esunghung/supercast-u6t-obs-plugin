@@ -82,4 +82,6 @@ OBS 설정 → 고급 → 렌더러가 **Metal**(macOS에서 아직 실험적)�
 OBS 플러그인은 libobs(GPL-2.0)에 링크되므로 이 프로젝트는 **GPL-2.0** 으로 배포합니다 (`LICENSE`).
 
 - libobs 헤더 — OBS Studio, GPL-2.0 (`third_party/libobs/COPYING`)
-- [libusb](https://libusb.info) — LGPL-2.1, 번들에 동적 라이브러리로 포함 (`third_party/libusb/COPYING`)
+- [libusb](https://libusb.info) 1.0.30 — LGPL-2.1-or-later. 바이너리 릴리스의 플러그인 번들에 **수정하지 않은 동적 라이브러리**로
+  포함되며, 사용자가 교체할 수 있습니다. 해당 소스 `libusb-1.0.30.tar.bz2`는 각 GitHub 릴리스에 함께 첨부되어 있습니다.
+  자세한 내용: [`third_party/libusb/`](third_party/libusb/README.md)
