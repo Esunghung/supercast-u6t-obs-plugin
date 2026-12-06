@@ -61,6 +61,22 @@ core/                  U6T 캡처 엔진 (libusb, FPGA/SiI9135 bring-up, YUY2 �
 third_party/libobs/    OBS Studio 33.0.3 libobs 헤더 (GPL-2.0)
 ```
 
+## 알려진 문제
+
+### Metal 렌더러에서 소스 프로젝터 색이 바래 보임
+
+OBS 설정 → 고급 → 렌더러가 **Metal**(macOS에서 아직 실험적)이면, 이 소스의 **소스 프로젝터** 창이
+메인 프리뷰보다 물 빠진 색(검은색이 회색으로 뜨고 대비가 낮음)으로 보입니다. 소스를 프로젝터 창에
+직접 그리는 경로에서 sRGB 감마 보정이 두 번 적용되는 OBS Metal 렌더러 쪽 문제이며, 플러그인이 넘기는
+프레임 자체(메인 프리뷰·녹화·방송)는 정상입니다.
+
+*With OBS's experimental Metal renderer, a **source projector** of this source looks washed out
+(sRGB gamma applied twice on the direct-to-projector path). Preview, recordings and streams are fine.*
+
+해결 방법 (둘 중 하나):
+- OBS 설정 → 고급 → 렌더러 → **OpenGL** 로 바꾸고 OBS 재시작 (OBS 33.0.3에서 확인)
+- Metal을 유지하려면 이 소스만 넣은 장면을 만들고 **장면 프로젝터**를 사용
+
 ## 라이선스
 
 OBS 플러그인은 libobs(GPL-2.0)에 링크되므로 이 프로젝트는 **GPL-2.0** 으로 배포합니다 (`LICENSE`).
